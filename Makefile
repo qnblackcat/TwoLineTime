@@ -1,12 +1,12 @@
 TARGET = iphone:clang:16.5:15.0
 ARCHS = arm64 arm64e
-INSTALL_TARGET_PROCESSES = SpringBoard Preferences
+INSTALL_TARGET_PROCESSES = Preferences TweakPrefs
 
 include $(THEOS)/makefiles/common.mk
 
 TWEAK_NAME = TwoLineTime
 
-TwoLineTime_FILES = Tweak.x TLTSettings.m TLTRender.m TLTPill.m TLTFocus.m TLTLog.m
+TwoLineTime_FILES = $(wildcard *.x) $(wildcard *.m)
 TwoLineTime_FRAMEWORKS = UIKit
 TwoLineTime_CFLAGS = -fobjc-arc
 
