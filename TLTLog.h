@@ -6,10 +6,10 @@ extern "C" {
 
 // TLTLog is the only way to log, and it does nothing unless the Debug switch is on (Settings → TwoLineTime →
 // Troubleshooting). A macro, so the arguments are not evaluated while Debug is off. While on, each line goes to the
-// unified log with the "[TwoLineTime]" prefix and is appended to a log file (capped at TLTLogFileMaxBytes,
-// rotated to <name>.1).
+// unified log with the "[TwoLineTime]" prefix and is appended to a log file. The file and the one before it
+// (<name>.1) take up to TLTLogFileMaxBytes together.
 
-#define TLTLogFileMaxBytes (128 * 1024)
+#define TLTLogFileMaxBytes (256 * 1024)
 
 #define TLTLog(fmt, ...) do { if (TLTDebugOn) TLTLogWrite(@"" fmt, ##__VA_ARGS__); } while (0)
 

@@ -209,7 +209,10 @@
 
 static void settingsChanged(CFNotificationCenterRef c, void *o, CFStringRef n, const void *obj, CFDictionaryRef u) {
     TLTLog(@"settings changed notification");
+    BOOL wasDebugOn = TLTDebugOn;
     loadSettings();
+    // Debug just turned off: delete the log here too, the line above may have been written after the preferences deleted it
+    if (wasDebugOn && !TLTDebugOn) TLTLogFileClear();
     refreshLabels();
 }
 

@@ -44,26 +44,31 @@ static NSString *TLTWritableDirectory(void) {
 	return nil;
 }
 
-static void TLTLogFileAppend(NSString *text) {
+static dispatch_queue_t TLTLogQueue(void) {
 	static dispatch_queue_t queue;
 	static dispatch_once_t once;
 	dispatch_once(&once, ^{
 		queue = dispatch_queue_create("com.qn.twolinetime.log", DISPATCH_QUEUE_SERIAL);
 	});
+	return queue;
+}
+
+static void TLTLogFileAppend(NSString *text) {
 	long long millis = (long long)([[NSDate date] timeIntervalSince1970] * 1000);
 	NSString *process = [[NSProcessInfo processInfo] processName];
 	NSString *record = [NSString stringWithFormat:@"%@%lld %@ %@\n", TLTRecordSeparator, millis, process, text];
-	dispatch_async(queue, ^{
+	dispatch_async(TLTLogQueue(), ^{
 		NSString *directory = TLTWritableDirectory();
 		if (!directory) return;
 		NSString *path = [directory stringByAppendingPathComponent:[process stringByAppendingString:@".log"]];
+		NSData *data = [record dataUsingEncoding:NSUTF8StringEncoding];
+		// half for this file, half for the rotated one
 		struct stat st;
-		if (stat(path.fileSystemRepresentation, &st) == 0 && st.st_size >= TLTLogFileMaxBytes) {
+		if (stat(path.fileSystemRepresentation, &st) == 0 && st.st_size + data.length > TLTLogFileMaxBytes / 2) {
 			rename(path.fileSystemRepresentation, [path stringByAppendingString:@".1"].fileSystemRepresentation);
 		}
 		int fd = open(path.fileSystemRepresentation, O_WRONLY | O_APPEND | O_CREAT, 0644);
 		if (fd < 0) return;
-		NSData *data = [record dataUsingEncoding:NSUTF8StringEncoding];
 		write(fd, data.bytes, data.length);
 		close(fd);
 	});
@@ -119,7 +124,9 @@ NSString *TLTLogFileRead(NSUInteger maxBytes) {
 }
 
 void TLTLogFileClear(void) {
-	for (NSString *path in TLTLogPaths()) [[NSFileManager defaultManager] removeItemAtPath:path error:NULL];
+	dispatch_sync(TLTLogQueue(), ^{
+		for (NSString *path in TLTLogPaths()) [[NSFileManager defaultManager] removeItemAtPath:path error:NULL];
+	});
 }
 
 BOOL TLTDeviceHasFaceID(void) {

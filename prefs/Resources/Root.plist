@@ -8,9 +8,9 @@
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>footerText</key>
-			<string>Settings apply on the next status bar update.</string>
+			<string>Settings apply on the next status bar update</string>
 			<key>label</key>
-			<string>⚙️ General</string>
+			<string>General</string>
 		</dict>
 		<dict>
 			<key>PostNotification</key>
@@ -25,33 +25,36 @@
 			<string>enabled</string>
 			<key>label</key>
 			<string>Enabled</string>
+			<key>symbol</key>
+			<string>power</string>
 		</dict>
 		<dict>
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>footerText</key>
-			<string>Blink colon every second. It is ignored when the format has seconds.</string>
+			<string>Blink colon every second. It is ignored when the format has seconds. 
+Custom formats: see nsdateformatter.com</string>
 			<key>label</key>
-			<string>🕐 Line 1</string>
+			<string>Line 1</string>
 		</dict>
 		<dict>
 			<key>PostNotification</key>
 			<string>com.qn.twolinetime/settingschanged</string>
 			<key>cell</key>
-			<string>PSLinkListCell</string>
+			<string>PSTitleValueCell</string>
 			<key>default</key>
 			<string>ios</string>
 			<key>defaults</key>
 			<string>com.qn.twolinetime</string>
-			<key>detail</key>
-			<string>PSListItemsController</string>
 			<key>key</key>
 			<string>format1</string>
 			<key>label</key>
 			<string>Format</string>
-			<key>staticTextMessage</key>
-			<string>Custom formats: see nsdateformatter.com.</string>
-			<key>validTitles</key>
+			<key>symbol</key>
+			<string>textformat</string>
+			<key>cellClass</key>
+			<string>TLTMenuCell</string>
+			<key>menuTitles</key>
 			<array>
 				<string>iOS default</string>
 				<string>hh:mm  (11:56)</string>
@@ -61,7 +64,7 @@
 				<string>HH:mm:ss  (23:56:07)</string>
 				<string>Custom…</string>
 			</array>
-			<key>validValues</key>
+			<key>menuValues</key>
 			<array>
 				<string>ios</string>
 				<string>hh:mm</string>
@@ -87,6 +90,10 @@
 			<string>format1Custom</string>
 			<key>label</key>
 			<string>Custom format</string>
+			<key>symbol</key>
+			<string>pencil</string>
+			<key>cellClass</key>
+			<string>TLTFieldCell</string>
 		</dict>
 		<dict>
 			<key>PostNotification</key>
@@ -103,6 +110,10 @@
 			<string>size1</string>
 			<key>label</key>
 			<string>Font size</string>
+			<key>symbol</key>
+			<string>textformat.size</string>
+			<key>cellClass</key>
+			<string>TLTFieldCell</string>
 		</dict>
 		<dict>
 			<key>PostNotification</key>
@@ -117,6 +128,8 @@
 			<string>bold1</string>
 			<key>label</key>
 			<string>Bold</string>
+			<key>symbol</key>
+			<string>bold</string>
 		</dict>
 		<dict>
 			<key>PostNotification</key>
@@ -131,6 +144,8 @@
 			<string>italic1</string>
 			<key>label</key>
 			<string>Italic</string>
+			<key>symbol</key>
+			<string>italic</string>
 		</dict>
 		<dict>
 			<key>PostNotification</key>
@@ -145,31 +160,35 @@
 			<string>blink1</string>
 			<key>label</key>
 			<string>Blink colon</string>
+			<key>symbol</key>
+			<string>sparkles</string>
 		</dict>
 		<dict>
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>label</key>
-			<string>📅 Line 2</string>
+			<string>Line 2</string>
+			<key>footerText</key>
+			<string>Custom formats: see nsdateformatter.com</string>
 		</dict>
 		<dict>
 			<key>PostNotification</key>
 			<string>com.qn.twolinetime/settingschanged</string>
 			<key>cell</key>
-			<string>PSLinkListCell</string>
+			<string>PSTitleValueCell</string>
 			<key>default</key>
 			<string>E MM/dd</string>
 			<key>defaults</key>
 			<string>com.qn.twolinetime</string>
-			<key>detail</key>
-			<string>PSListItemsController</string>
 			<key>key</key>
 			<string>format2</string>
 			<key>label</key>
 			<string>Format</string>
-			<key>staticTextMessage</key>
-			<string>Custom formats: see nsdateformatter.com.</string>
-			<key>validTitles</key>
+			<key>symbol</key>
+			<string>textformat</string>
+			<key>cellClass</key>
+			<string>TLTMenuCell</string>
+			<key>menuTitles</key>
 			<array>
 				<string>E MM/dd  (Fri 11/13)</string>
 				<string>E dd/MM  (Fri 13/11)</string>
@@ -181,7 +200,7 @@
 				<string>Hidden</string>
 				<string>Custom…</string>
 			</array>
-			<key>validValues</key>
+			<key>menuValues</key>
 			<array>
 				<string>E MM/dd</string>
 				<string>E dd/MM</string>
@@ -209,6 +228,10 @@
 			<string>format2Custom</string>
 			<key>label</key>
 			<string>Custom format</string>
+			<key>symbol</key>
+			<string>pencil</string>
+			<key>cellClass</key>
+			<string>TLTFieldCell</string>
 		</dict>
 		<dict>
 			<key>PostNotification</key>
@@ -225,6 +248,10 @@
 			<string>size2</string>
 			<key>label</key>
 			<string>Font size</string>
+			<key>symbol</key>
+			<string>textformat.size</string>
+			<key>cellClass</key>
+			<string>TLTFieldCell</string>
 		</dict>
 		<dict>
 			<key>PostNotification</key>
@@ -239,6 +266,8 @@
 			<string>bold2</string>
 			<key>label</key>
 			<string>Bold</string>
+			<key>symbol</key>
+			<string>bold</string>
 		</dict>
 		<dict>
 			<key>PostNotification</key>
@@ -253,14 +282,16 @@
 			<string>italic2</string>
 			<key>label</key>
 			<string>Italic</string>
+			<key>symbol</key>
+			<string>italic</string>
 		</dict>
 		<dict>
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>footerText</key>
-			<string>The position of the two lines is computed automatically. This moves them further: positive down, negative up (points). Not used while Line 2 is hidden.</string>
+			<string>The position of the two lines is computed automatically. This moves them further: positive down, negative up (points). Not used while Line 2 is hidden</string>
 			<key>label</key>
-			<string>↕️ Vertical offset</string>
+			<string>Vertical offset</string>
 		</dict>
 		<dict>
 			<key>PostNotification</key>
@@ -279,6 +310,8 @@
 			<real>-10.0</real>
 			<key>showValue</key>
 			<true/>
+			<key>symbol</key>
+			<string>arrow.up.and.down</string>
 		</dict>
 		<dict>
 			<key>action</key>
@@ -287,14 +320,18 @@
 			<string>PSButtonCell</string>
 			<key>label</key>
 			<string>Reset Offset</string>
+			<key>symbol</key>
+			<string>arrow.counterclockwise</string>
+			<key>cellClass</key>
+			<string>TLTButtonCell</string>
 		</dict>
 		<dict>
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>footerText</key>
-			<string>Two lines in the pill: it makes the coloured pill that replaces the clock (screen recording, calls, hotspot) taller so both lines fit. Notch iPhones only.</string>
+			<string>Two lines in the pill (experimental): makes the coloured pill that replaces the clock (screen recording, calls, hotspot) taller so both lines fit. Notch iPhones only</string>
 			<key>label</key>
-			<string>📶 Status bar</string>
+			<string>Status bar</string>
 		</dict>
 		<dict>
 			<key>PostNotification</key>
@@ -309,6 +346,8 @@
 			<string>hideFocus</string>
 			<key>label</key>
 			<string>Hide Focus icon</string>
+			<key>symbol</key>
+			<string>moon</string>
 		</dict>
 		<dict>
 			<key>PostNotification</key>
@@ -323,6 +362,8 @@
 			<string>hideBreadcrumb</string>
 			<key>label</key>
 			<string>Hide Breadcrumb</string>
+			<key>symbol</key>
+			<string>chevron.backward</string>
 		</dict>
 		<dict>
 			<key>PostNotification</key>
@@ -336,15 +377,19 @@
 			<key>key</key>
 			<string>pillTwoLines</string>
 			<key>label</key>
-			<string>Two lines in the pill (experimental)</string>
+			<string>Two lines in the pill</string>
+			<key>symbol</key>
+			<string>capsule</string>
 		</dict>
 		<dict>
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>footerText</key>
-			<string>Debug: logs what the tweak does and writes the log to a file on this device (about 128 KB) so you can copy it into a bug report. Nothing is logged while it is off.</string>
+			<string>Debug:Turn on Debug, reproduce the problem, then share or copy the log</string>
 			<key>label</key>
-			<string>🛠️ Troubleshooting</string>
+			<string>Troubleshooting</string>
+			<key>id</key>
+			<string>troubleshootingGroup</string>
 		</dict>
 		<dict>
 			<key>PostNotification</key>
@@ -359,6 +404,24 @@
 			<string>debug</string>
 			<key>label</key>
 			<string>Debug</string>
+			<key>symbol</key>
+			<string>ant</string>
+			<key>id</key>
+			<string>debug</string>
+		</dict>
+		<dict>
+			<key>action</key>
+			<string>shareDebugLog</string>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>cellClass</key>
+			<string>TLTButtonCell</string>
+			<key>id</key>
+			<string>shareLog</string>
+			<key>label</key>
+			<string>Share Debug Log</string>
+			<key>symbol</key>
+			<string>square.and.arrow.up</string>
 		</dict>
 		<dict>
 			<key>action</key>
@@ -367,6 +430,12 @@
 			<string>PSButtonCell</string>
 			<key>label</key>
 			<string>Copy Debug Log</string>
+			<key>symbol</key>
+			<string>doc.on.doc</string>
+			<key>cellClass</key>
+			<string>TLTButtonCell</string>
+			<key>id</key>
+			<string>copyLog</string>
 		</dict>
 		<dict>
 			<key>action</key>
@@ -375,15 +444,21 @@
 			<string>PSButtonCell</string>
 			<key>label</key>
 			<string>Clear Debug Log</string>
+			<key>symbol</key>
+			<string>trash</string>
+			<key>cellClass</key>
+			<string>TLTDestructiveCell</string>
+			<key>id</key>
+			<string>clearLog</string>
 		</dict>
 		<dict>
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>footerText</key>
-			<string>© 2026 Qn (Đạt Nguyễn)
+			<string>© 2026 - 2027 Qn (Đạt Nguyễn)
 Licensed under GNU GPLv3</string>
 			<key>label</key>
-			<string>ℹ️ About</string>
+			<string>About</string>
 		</dict>
 		<dict>
 			<key>cell</key>
@@ -392,6 +467,8 @@ Licensed under GNU GPLv3</string>
 			<string>tweakVersion:</string>
 			<key>label</key>
 			<string>Version</string>
+			<key>symbol</key>
+			<string>info.circle</string>
 		</dict>
 		<dict>
 			<key>action</key>
@@ -400,6 +477,10 @@ Licensed under GNU GPLv3</string>
 			<string>PSButtonCell</string>
 			<key>label</key>
 			<string>Source Code</string>
+			<key>symbol</key>
+			<string>chevron.left.forwardslash.chevron.right</string>
+			<key>cellClass</key>
+			<string>TLTButtonCell</string>
 		</dict>
 		<dict>
 			<key>action</key>
@@ -408,6 +489,10 @@ Licensed under GNU GPLv3</string>
 			<string>PSButtonCell</string>
 			<key>label</key>
 			<string>Twitter</string>
+			<key>symbol</key>
+			<string>at</string>
+			<key>cellClass</key>
+			<string>TLTButtonCell</string>
 		</dict>
 	</array>
 	<key>title</key>
