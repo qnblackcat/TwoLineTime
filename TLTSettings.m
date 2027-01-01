@@ -1,4 +1,5 @@
 #import "TLTShared.h"
+#import "TLTLunar.h"
 
 BOOL enabled = YES;
 BOOL hideFocus = NO;
@@ -61,6 +62,18 @@ void loadSettings(void) {
     TLTDebugOn = (value = [prefs objectForKey:@"debug"]) ? [value boolValue] : NO;
 
     lines = @[loadLine(prefs, @"1", format1, 12, YES), loadLine(prefs, @"2", format2, 12, YES)];
+    // the lunar presets are not date format strings: their own formatter
+    NSString *preset = [prefs objectForKey:@"format2"];
+    if ([preset isKindOfClass:NSString.class] && [preset hasPrefix:@"lunar"]) {
+        TLTLunarFormatter *lunar = [TLTLunarFormatter new];
+        lunar.preset = preset;
+        lines[1].formatter = lunar;
+        lines[1].seconds = NO;
+    } else if ([preset isEqual:@"custom"] && [TLTLunarFormatter hasCodes:format2]) {
+        TLTLunarFormatter *lunar = [TLTLunarFormatter new];
+        lunar.pattern = format2;
+        lines[1].formatter = lunar;
+    }
     // with seconds on line 1 the seconds already move, a blinking colon on top would only be noise
     lines[0].blink = ((value = [prefs objectForKey:@"blink1"]) ? [value boolValue] : NO) && !lines[0].seconds;
     updateTicker();

@@ -8,9 +8,9 @@
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>footerText</key>
-			<string>Settings apply on the next status bar update</string>
+			<string>GENERAL_FOOTER</string>
 			<key>label</key>
-			<string>General</string>
+			<string>GENERAL</string>
 		</dict>
 		<dict>
 			<key>PostNotification</key>
@@ -24,7 +24,7 @@
 			<key>key</key>
 			<string>enabled</string>
 			<key>label</key>
-			<string>Enabled</string>
+			<string>ENABLED</string>
 			<key>symbol</key>
 			<string>power</string>
 		</dict>
@@ -32,16 +32,15 @@
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>footerText</key>
-			<string>Blink colon every second. It is ignored when the format has seconds. 
-Custom formats: see nsdateformatter.com</string>
+			<string>LINE_1_FOOTER</string>
 			<key>label</key>
-			<string>Line 1</string>
+			<string>LINE_1</string>
 		</dict>
 		<dict>
 			<key>PostNotification</key>
 			<string>com.qn.twolinetime/settingschanged</string>
 			<key>cell</key>
-			<string>PSTitleValueCell</string>
+			<string>PSLinkListCell</string>
 			<key>default</key>
 			<string>ios</string>
 			<key>defaults</key>
@@ -49,22 +48,24 @@ Custom formats: see nsdateformatter.com</string>
 			<key>key</key>
 			<string>format1</string>
 			<key>label</key>
-			<string>Format</string>
+			<string>FORMAT</string>
 			<key>symbol</key>
 			<string>textformat</string>
-			<key>cellClass</key>
-			<string>TLTMenuCell</string>
-			<key>menuTitles</key>
+			<key>detail</key>
+			<string>TLTFormatListController</string>
+			<key>staticTextMessage</key>
+			<string>FORMAT_1_NOTE</string>
+			<key>validTitles</key>
 			<array>
-				<string>iOS default</string>
+				<string>TITLE_IOS</string>
 				<string>hh:mm  (11:56)</string>
 				<string>HH:mm  (23:56)</string>
-				<string>h:mm a  (11:56 PM)</string>
+				<string>TITLE_AMPM</string>
 				<string>hh:mm:ss  (11:56:07)</string>
 				<string>HH:mm:ss  (23:56:07)</string>
-				<string>Custom…</string>
+				<string>TITLE_CUSTOM</string>
 			</array>
-			<key>menuValues</key>
+			<key>validValues</key>
 			<array>
 				<string>ios</string>
 				<string>hh:mm</string>
@@ -88,8 +89,10 @@ Custom formats: see nsdateformatter.com</string>
 			<string>format1Custom</string>
 			<key>key</key>
 			<string>format1Custom</string>
+			<key>hint</key>
+			<string>HH:mm:ss</string>
 			<key>label</key>
-			<string>Custom format</string>
+			<string>CUSTOM_FORMAT</string>
 			<key>symbol</key>
 			<string>pencil</string>
 			<key>cellClass</key>
@@ -109,7 +112,7 @@ Custom formats: see nsdateformatter.com</string>
 			<key>key</key>
 			<string>size1</string>
 			<key>label</key>
-			<string>Font size</string>
+			<string>FONT_SIZE</string>
 			<key>symbol</key>
 			<string>textformat.size</string>
 			<key>cellClass</key>
@@ -127,7 +130,7 @@ Custom formats: see nsdateformatter.com</string>
 			<key>key</key>
 			<string>bold1</string>
 			<key>label</key>
-			<string>Bold</string>
+			<string>BOLD</string>
 			<key>symbol</key>
 			<string>bold</string>
 		</dict>
@@ -143,7 +146,7 @@ Custom formats: see nsdateformatter.com</string>
 			<key>key</key>
 			<string>italic1</string>
 			<key>label</key>
-			<string>Italic</string>
+			<string>ITALIC</string>
 			<key>symbol</key>
 			<string>italic</string>
 		</dict>
@@ -159,7 +162,7 @@ Custom formats: see nsdateformatter.com</string>
 			<key>key</key>
 			<string>blink1</string>
 			<key>label</key>
-			<string>Blink colon</string>
+			<string>BLINK_COLON</string>
 			<key>symbol</key>
 			<string>sparkles</string>
 		</dict>
@@ -167,15 +170,15 @@ Custom formats: see nsdateformatter.com</string>
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>label</key>
-			<string>Line 2</string>
+			<string>LINE_2</string>
 			<key>footerText</key>
-			<string>Custom formats: see nsdateformatter.com</string>
+			<string>LINE_2_FOOTER</string>
 		</dict>
 		<dict>
 			<key>PostNotification</key>
 			<string>com.qn.twolinetime/settingschanged</string>
 			<key>cell</key>
-			<string>PSTitleValueCell</string>
+			<string>PSLinkListCell</string>
 			<key>default</key>
 			<string>E MM/dd</string>
 			<key>defaults</key>
@@ -183,24 +186,30 @@ Custom formats: see nsdateformatter.com</string>
 			<key>key</key>
 			<string>format2</string>
 			<key>label</key>
-			<string>Format</string>
+			<string>FORMAT</string>
 			<key>symbol</key>
 			<string>textformat</string>
-			<key>cellClass</key>
-			<string>TLTMenuCell</string>
-			<key>menuTitles</key>
+			<key>detail</key>
+			<string>TLTFormatListController</string>
+			<key>staticTextMessage</key>
+			<string>FORMAT_2_NOTE</string>
+			<key>validTitles</key>
 			<array>
-				<string>E MM/dd  (Fri 11/13)</string>
-				<string>E dd/MM  (Fri 13/11)</string>
-				<string>EEE d MMM  (Fri 13 Nov)</string>
+				<string>TITLE_E_MD</string>
+				<string>TITLE_E_DM</string>
+				<string>TITLE_EEE_D_MMM</string>
 				<string>dd/MM  (13/11)</string>
 				<string>dd/MM/yyyy  (13/11/2026)</string>
-				<string>MMM d  (Nov 13)</string>
-				<string>EEEE  (Friday)</string>
-				<string>Hidden</string>
-				<string>Custom…</string>
+				<string>TITLE_MMM_D</string>
+				<string>TITLE_EEEE</string>
+				<string>Thứ 6 5/10 ÂL</string>
+				<string>T6 5/10 ÂL</string>
+				<string>5/10 ÂL</string>
+				<string>13/11 · 5/10</string>
+				<string>TITLE_HIDDEN</string>
+				<string>TITLE_CUSTOM</string>
 			</array>
-			<key>menuValues</key>
+			<key>validValues</key>
 			<array>
 				<string>E MM/dd</string>
 				<string>E dd/MM</string>
@@ -209,6 +218,10 @@ Custom formats: see nsdateformatter.com</string>
 				<string>dd/MM/yyyy</string>
 				<string>MMM d</string>
 				<string>EEEE</string>
+				<string>lunar</string>
+				<string>lunar-t</string>
+				<string>lunar-date</string>
+				<string>lunar-solar</string>
 				<string>none</string>
 				<string>custom</string>
 			</array>
@@ -226,8 +239,10 @@ Custom formats: see nsdateformatter.com</string>
 			<string>format2Custom</string>
 			<key>key</key>
 			<string>format2Custom</string>
+			<key>hint</key>
+			<string>dd/MM · {d}/{m}</string>
 			<key>label</key>
-			<string>Custom format</string>
+			<string>CUSTOM_FORMAT</string>
 			<key>symbol</key>
 			<string>pencil</string>
 			<key>cellClass</key>
@@ -247,7 +262,7 @@ Custom formats: see nsdateformatter.com</string>
 			<key>key</key>
 			<string>size2</string>
 			<key>label</key>
-			<string>Font size</string>
+			<string>FONT_SIZE</string>
 			<key>symbol</key>
 			<string>textformat.size</string>
 			<key>cellClass</key>
@@ -265,7 +280,7 @@ Custom formats: see nsdateformatter.com</string>
 			<key>key</key>
 			<string>bold2</string>
 			<key>label</key>
-			<string>Bold</string>
+			<string>BOLD</string>
 			<key>symbol</key>
 			<string>bold</string>
 		</dict>
@@ -281,7 +296,7 @@ Custom formats: see nsdateformatter.com</string>
 			<key>key</key>
 			<string>italic2</string>
 			<key>label</key>
-			<string>Italic</string>
+			<string>ITALIC</string>
 			<key>symbol</key>
 			<string>italic</string>
 		</dict>
@@ -289,9 +304,9 @@ Custom formats: see nsdateformatter.com</string>
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>footerText</key>
-			<string>The position of the two lines is computed automatically. This moves them further: positive down, negative up (points). Not used while Line 2 is hidden</string>
+			<string>OFFSET_FOOTER</string>
 			<key>label</key>
-			<string>Vertical offset</string>
+			<string>VERTICAL_OFFSET</string>
 		</dict>
 		<dict>
 			<key>PostNotification</key>
@@ -319,7 +334,7 @@ Custom formats: see nsdateformatter.com</string>
 			<key>cell</key>
 			<string>PSButtonCell</string>
 			<key>label</key>
-			<string>Reset Offset</string>
+			<string>RESET_OFFSET</string>
 			<key>symbol</key>
 			<string>arrow.counterclockwise</string>
 			<key>cellClass</key>
@@ -329,9 +344,9 @@ Custom formats: see nsdateformatter.com</string>
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>footerText</key>
-			<string>Two lines in the pill (experimental): makes the coloured pill that replaces the clock (screen recording, calls, hotspot) taller so both lines fit. Notch iPhones only</string>
+			<string>STATUS_BAR_FOOTER</string>
 			<key>label</key>
-			<string>Status bar</string>
+			<string>STATUS_BAR</string>
 		</dict>
 		<dict>
 			<key>PostNotification</key>
@@ -345,7 +360,7 @@ Custom formats: see nsdateformatter.com</string>
 			<key>key</key>
 			<string>hideFocus</string>
 			<key>label</key>
-			<string>Hide Focus icon</string>
+			<string>HIDE_FOCUS</string>
 			<key>symbol</key>
 			<string>moon</string>
 		</dict>
@@ -361,7 +376,7 @@ Custom formats: see nsdateformatter.com</string>
 			<key>key</key>
 			<string>hideBreadcrumb</string>
 			<key>label</key>
-			<string>Hide Breadcrumb</string>
+			<string>HIDE_BREADCRUMB</string>
 			<key>symbol</key>
 			<string>chevron.backward</string>
 		</dict>
@@ -377,7 +392,7 @@ Custom formats: see nsdateformatter.com</string>
 			<key>key</key>
 			<string>pillTwoLines</string>
 			<key>label</key>
-			<string>Two lines in the pill</string>
+			<string>PILL_TWO_LINES</string>
 			<key>symbol</key>
 			<string>capsule</string>
 		</dict>
@@ -385,9 +400,9 @@ Custom formats: see nsdateformatter.com</string>
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>footerText</key>
-			<string>Debug:Turn on Debug, reproduce the problem, then share or copy the log</string>
+			<string>TROUBLESHOOTING_FOOTER</string>
 			<key>label</key>
-			<string>Troubleshooting</string>
+			<string>TROUBLESHOOTING</string>
 			<key>id</key>
 			<string>troubleshootingGroup</string>
 		</dict>
@@ -403,7 +418,7 @@ Custom formats: see nsdateformatter.com</string>
 			<key>key</key>
 			<string>debug</string>
 			<key>label</key>
-			<string>Debug</string>
+			<string>DEBUG</string>
 			<key>symbol</key>
 			<string>ant</string>
 			<key>id</key>
@@ -419,7 +434,7 @@ Custom formats: see nsdateformatter.com</string>
 			<key>id</key>
 			<string>shareLog</string>
 			<key>label</key>
-			<string>Share Debug Log</string>
+			<string>SHARE_LOG</string>
 			<key>symbol</key>
 			<string>square.and.arrow.up</string>
 		</dict>
@@ -429,7 +444,7 @@ Custom formats: see nsdateformatter.com</string>
 			<key>cell</key>
 			<string>PSButtonCell</string>
 			<key>label</key>
-			<string>Copy Debug Log</string>
+			<string>COPY_LOG</string>
 			<key>symbol</key>
 			<string>doc.on.doc</string>
 			<key>cellClass</key>
@@ -443,7 +458,7 @@ Custom formats: see nsdateformatter.com</string>
 			<key>cell</key>
 			<string>PSButtonCell</string>
 			<key>label</key>
-			<string>Clear Debug Log</string>
+			<string>CLEAR_LOG</string>
 			<key>symbol</key>
 			<string>trash</string>
 			<key>cellClass</key>
@@ -455,10 +470,9 @@ Custom formats: see nsdateformatter.com</string>
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>footerText</key>
-			<string>© 2026 - 2027 Qn (Đạt Nguyễn)
-Licensed under GNU GPLv3</string>
+			<string>ABOUT_FOOTER</string>
 			<key>label</key>
-			<string>About</string>
+			<string>ABOUT</string>
 		</dict>
 		<dict>
 			<key>cell</key>
@@ -466,7 +480,7 @@ Licensed under GNU GPLv3</string>
 			<key>get</key>
 			<string>tweakVersion:</string>
 			<key>label</key>
-			<string>Version</string>
+			<string>VERSION</string>
 			<key>symbol</key>
 			<string>info.circle</string>
 		</dict>
@@ -476,7 +490,7 @@ Licensed under GNU GPLv3</string>
 			<key>cell</key>
 			<string>PSButtonCell</string>
 			<key>label</key>
-			<string>Source Code</string>
+			<string>SOURCE_CODE</string>
 			<key>symbol</key>
 			<string>chevron.left.forwardslash.chevron.right</string>
 			<key>cellClass</key>
@@ -488,7 +502,7 @@ Licensed under GNU GPLv3</string>
 			<key>cell</key>
 			<string>PSButtonCell</string>
 			<key>label</key>
-			<string>Twitter</string>
+			<string>TWITTER</string>
 			<key>symbol</key>
 			<string>at</string>
 			<key>cellClass</key>

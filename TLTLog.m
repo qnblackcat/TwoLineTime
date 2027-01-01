@@ -93,6 +93,13 @@ static NSArray<NSString *> *TLTLogPaths(void) {
 	return paths;
 }
 
+NSString *TLTLogFilePath(void) {
+	for (NSString *path in TLTLogPaths()) {
+		if ([path hasSuffix:@".log"]) return path;
+	}
+	return [TLTLogDirectories().firstObject stringByAppendingPathComponent:@"SpringBoard.log"];
+}
+
 NSString *TLTLogFileRead(NSUInteger maxBytes) {
 	NSMutableArray<NSArray *> *records = [NSMutableArray array];   // [millis, line]
 	for (NSString *path in TLTLogPaths()) {

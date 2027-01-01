@@ -22,6 +22,8 @@ void TLTLogWrite(NSString *format, ...) NS_FORMAT_FUNCTION(1, 2);
 // Used by the preference bundle: the log merged by time, newest last, limited to the last maxBytes characters.
 NSString *TLTLogFileRead(NSUInteger maxBytes);
 void TLTLogFileClear(void);
+// Where the log is: the file that exists, or, before the first line is written, where it is expected.
+NSString *TLTLogFilePath(void);
 
 // YES on an iPhone with a notch or the Dynamic Island (Face ID), NO for iPhones with a Home button (Touch ID, including SE 2 and 3) and for iPads.
 BOOL TLTDeviceHasFaceID(void);
