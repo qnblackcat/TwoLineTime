@@ -7,7 +7,6 @@ static const double kTimeZone = 7.0;
 static const double kDegree = M_PI / 180;
 static const double kSynodicMonth = 29.530588853;
 
-// Julian day number of a Gregorian date
 static long julianDay(int day, int month, int year) {
     long a = (14 - month) / 12, y = year + 4800 - a, m = month + 12 * a - 3;
     return day + (153 * m + 2) / 5 + 365 * y + y / 4 - y / 100 + y / 400 - 32045;
@@ -73,7 +72,7 @@ void TLTLunarDate(int day, int month, int year, int *lunarDay, int *lunarMonth, 
     int months = (int)((start - a) / 29);
     int result = months + 11;
     BOOL isLeap = NO;
-    if (b - a > 365) { // a leap year: 13 months
+    if (b - a > 365) {
         int offset = leapMonthOffset(a);
         if (months >= offset) {
             result = months + 10;
@@ -85,11 +84,11 @@ void TLTLunarDate(int day, int month, int year, int *lunarDay, int *lunarMonth, 
     *leap = isLeap;
 }
 
-// "ÂL" too: a bare L would otherwise be read as the month
+// Match ÂL literally so NSDateFormatter does not interpret L as a month.
 static NSString *const kCodes = @"\\{thu\\}|\\{d\\}|\\{m\\}|ÂL";
 
 @implementation TLTLunarFormatter {
-    NSDateFormatter *_solar; // for what is between the codes
+    NSDateFormatter *_solar;
 }
 
 + (BOOL)hasCodes:(NSString *)format {
@@ -118,7 +117,6 @@ static NSString *const kCodes = @"\\{thu\\}|\\{d\\}|\\{m\\}|ÂL";
 }
 
 - (NSString *)stringFromDate:(NSDate *)date {
-    // Gregorian whatever calendar the device uses
     NSCalendar *calendar = [NSCalendar calendarWithIdentifier:NSCalendarIdentifierGregorian];
     NSDateComponents *c = [calendar components:NSCalendarUnitDay | NSCalendarUnitMonth | NSCalendarUnitYear | NSCalendarUnitWeekday fromDate:date];
     int day, month;

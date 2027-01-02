@@ -9,7 +9,6 @@
 @interface STUIStatusBarPillView : UIView
 @end
 
-// ---- UIKit status bar ----
 
 %hook _UIStatusBarStringView
 
@@ -32,7 +31,7 @@
     labelDidLayout(self);
 }
 
-// a status bar copy shown during app <-> Home animations is not laid out before its first frame: shift it as soon as it has a window
+// During Home transitions, the status bar copy can draw before its first layout.
 - (void)didMoveToWindow {
     %orig;
     if (self.window) {
@@ -40,7 +39,6 @@
     }
 }
 
-// the pill follows the text only while the text is visible (see alignPill)
 - (void)setAlpha:(CGFloat)alpha {
     %orig;
     if (self.tlt_pill) alignPill(self);
@@ -79,15 +77,13 @@
 
 %end
 
-// The "back to <app>" breadcrumb makes the status bar taller and pushes the clock up even when its item is hidden (the
-// visual provider lays out for the data, not for the item), so the status bar is told there is no back/forward link.
+// The provider reserves space for navigation data even when the breadcrumb item is hidden.
 %hook _UIStatusBarData
 - (id)backNavigationEntry { return enabled && hideBreadcrumb ? nil : %orig; }
 - (id)forwardNavigationEntry { return enabled && hideBreadcrumb ? nil : %orig; }
 %end
 
-// The location indicator next to the two-line time squeezes the status bar layout (the font grows, the indicator is
-// distorted), so it is always hidden: these hooks skip %orig and return nil.
+// The location indicator distorts the two-line clock layout.
 %hook _UIStatusBarIndicatorLocationItem
 
 - (id)applyUpdate:(id)update toDisplayItem:(id)item {
@@ -110,7 +106,6 @@
 }
 %end
 
-// ---- SystemStatusUI status bar (same items under other names) ----
 
 %hook STUIStatusBarStringView
 
@@ -133,7 +128,6 @@
     labelDidLayout(self);
 }
 
-// a status bar copy shown during app <-> Home animations is not laid out before its first frame: shift it as soon as it has a window
 - (void)didMoveToWindow {
     %orig;
     if (self.window) {
@@ -141,7 +135,6 @@
     }
 }
 
-// the pill follows the text only while the text is visible (see alignPill)
 - (void)setAlpha:(CGFloat)alpha {
     %orig;
     if (self.tlt_pill) alignPill(self);
@@ -180,9 +173,7 @@
 
 %end
 
-// On iOS 17 the data class is STUIStatusBarData, whose parents (STMutableStatusBarData < STStatusBarData, from
-// SystemStatus) define the navigation entries, and the bar may be handed a plain STStatusBarData: hook the parents too,
-// otherwise the Dynamic Island provider still sees the breadcrumb and keeps the room for it.
+// On iOS 17 the provider can receive STStatusBarData directly, bypassing STUIStatusBarData.
 %hook STStatusBarData
 - (id)backNavigationEntry { return enabled && hideBreadcrumb ? nil : %orig; }
 - (id)forwardNavigationEntry { return enabled && hideBreadcrumb ? nil : %orig; }
@@ -198,7 +189,6 @@
 - (id)forwardNavigationEntry { return enabled && hideBreadcrumb ? nil : %orig; }
 %end
 
-// same, SystemStatusUI stack
 %hook STUIStatusBarIndicatorLocationItem
 
 - (id)applyUpdate:(id)update toDisplayItem:(id)item {
@@ -211,7 +201,7 @@ static void settingsChanged(CFNotificationCenterRef c, void *o, CFStringRef n, c
     TLTLog(@"settings changed notification");
     BOOL wasDebugOn = TLTDebugOn;
     loadSettings();
-    // Debug just turned off: delete the log here too, the line above may have been written after the preferences deleted it
+    // A final log write can race with the deletion in Settings.
     if (wasDebugOn && !TLTDebugOn) TLTLogFileClear();
     refreshLabels();
 }

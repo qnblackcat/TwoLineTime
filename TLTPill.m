@@ -2,9 +2,7 @@
 #import <objc/runtime.h>
 #import <substrate.h>
 
-// Which kind of status bar this is comes from its visual provider (the class that lays the bar out): the Dynamic
-// Island iPhones use ..VisualProvider_DynamicSplit (and ..DynamicSplitMedium), the notch ones ..Split1170, ..Split828...
-// Dynamic Island has no notch pill to grow, so only the notch providers get a taller pill.
+// Dynamic Island providers have no notch pill to resize.
 @interface TLTProviderBar : NSObject
 - (id)visualProvider;
 @end
@@ -22,8 +20,7 @@ static BOOL isDynamicProvider(id provider) {
     return (classes[0] && [provider isKindOfClass:classes[0]]) || (classes[1] && [provider isKindOfClass:classes[1]]);
 }
 
-// The preferences (the Settings app) cannot see the status bar's provider, so SpringBoard writes down what it found:
-// the preferences grey out the pill switch when it says no. Once per launch, and SpringBoard's status bar only.
+// Settings cannot query the visual provider directly.
 static void publishPillSupport(BOOL supported) {
     static BOOL published;
     if (published || ![NSProcessInfo.processInfo.processName isEqualToString:@"SpringBoard"]) return;
@@ -33,8 +30,6 @@ static void publishPillSupport(BOOL supported) {
     TLTLog(@"pill support (visual provider) written to the preferences: %d", supported);
 }
 
-// The pill of this time display item can be made taller. No provider yet (the bar is not set up): not now, the next
-// update asks again.
 BOOL pillCanGrow(id displayItem) {
     id item = [(TLTDisplayItem *)displayItem item];
     TLTProviderBar *bar = [(TLTBarItem *)item respondsToSelector:@selector(statusBar)] ? [(TLTBarItem *)item statusBar] : nil;
@@ -60,16 +55,14 @@ static BOOL isPillView(UIView *view) {
     return (classes[0] && [view isKindOfClass:classes[0]]) || (classes[1] && [view isKindOfClass:classes[1]]);
 }
 
-// In a pill the text keeps the place it has in the normal two-line clock; the pill moves to be centred around it, so
-// it surrounds both lines evenly. (The pill is laid out before its label exists, so the label drives this.)
+// The pill is laid out before its label exists.
 void alignPill(TLTStatusLabel *label) {
     if (!enabled || !pillTwoLines || !label.tlt_pill || !label.tlt_managed) return;
     for (UIView *v in label.superview.subviews) {
         if (!isPillView(v)) continue;
         if (label.center.x < CGRectGetMinX(v.frame) || label.center.x > CGRectGetMaxX(v.frame)) continue;
-        CGFloat dy = label.center.y + label.transform.ty - v.center.y; // where the text is drawn, relative to the pill
-        // The pill also shows the recording icon, and then the label is still there but hidden: the pill must stay put
-        // for the icon, and follow the text as it fades in or out.
+        CGFloat dy = label.center.y + label.transform.ty - v.center.y;
+        // The recording icon shares this pill while the clock label fades out.
         dy *= label.hidden ? 0 : label.alpha;
         if (fabs(v.transform.ty - dy) > 0.1) {
             TLTLog(@"pill %p frame %@: text centre y %.1f (label %.1f + shift %.1f), pill centre %.1f -> pill moves %.1f pt", v, NSStringFromCGRect(v.frame),
@@ -80,8 +73,7 @@ void alignPill(TLTStatusLabel *label) {
     }
 }
 
-// Height of a pill that holds two lines (a fixed value: the pill is clipped by the top of the screen, so a taller one
-// would not show). The text gets that minus some padding.
+// The screen edge clips pills taller than 30 pt.
 #define kPillHeight 30.0
 #define kPillPadding 3.0
 
@@ -90,13 +82,12 @@ CGFloat pillHeightScale(TLTStatusLabel *label) {
     if (line1Text(label, [NSDate date]).length) height += line1Font(label, 1).lineHeight;
     if (lines[1].formatter) {
         UIFont *font = lineFont(lines[1], 1);
-        height += height > 0 ? font.ascender + 1 : font.lineHeight; // the tight line height lineString uses under line 1
+        height += height > 0 ? font.ascender + 1 : font.lineHeight;
     }
     CGFloat room = kPillHeight - kPillPadding;
     return height > room ? MAX(0.4, room / height) : 1;
 }
 
-// Back to its own place when two lines in the pill are off (or the pill holds the recording icon, with no text to follow)
 void pillDidLayout(UIView *pill) {
     BOOL follows = NO;
     if (enabled && pillTwoLines) {
@@ -109,17 +100,13 @@ void pillDidLayout(UIView *pill) {
     if (!follows && pill.transform.ty != 0) pill.transform = CGAffineTransformIdentity;
 }
 
-// The status bar's visual provider (one class per screen width) decides how big the pill is. Two lines do not fit
-// the stock ~21 pt, so make it taller while the pill holds two lines (it never gets smaller than iOS wants).
 
 CGSize tallerPill(id provider, CGSize size) {
     if (enabled && pillTwoLines && !isDynamicProvider(provider) && size.height < kPillHeight) size.height = kPillHeight;
     return size;
 }
 
-// The provider classes are not hard-coded: every class named ..VisualProvider_..Split.. that implements pillSize itself is
-// found at startup and hooked, so a screen width this tweak has never heard of is covered too. A %hook cannot do this
-// (Logos needs the class name at compile time), hence MSHookMessageEx and one saved original per class.
+// Provider classes vary by screen width. Discover pillSize overrides at runtime.
 static NSMutableDictionary<NSValue *, NSValue *> *pillSizeOriginals;
 
 static CGSize hookedPillSize(id self, SEL _cmd) {
@@ -142,7 +129,7 @@ void TLTHookPillProviders(void) {
         if (!provider || !strstr(provider, "Split") || (strncmp(name, "_UI", 3) && strncmp(name, "STUI", 4))) continue;
         NSValue *key = [NSValue valueWithPointer:(__bridge void *)cls];
         if (pillSizeOriginals[key]) continue;
-        // only a pillSize the class defines itself; subclasses without one reach a hooked ancestor
+        // Inherited implementations already pass through the ancestor hook.
         BOOL own = NO;
         unsigned int n = 0;
         Method *methods = class_copyMethodList(cls, &n);

@@ -9,12 +9,11 @@
 BOOL TLTDebugOn = NO;
 
 @interface UIDevice (TLTHomeButton)
-+ (BOOL)_hasHomeButton; // UIKit (iOS 16 and later headers): YES with a Home button (Touch ID), NO with a notch / Dynamic Island
++ (BOOL)_hasHomeButton;
 @end
 
 static NSString *const TLTRecordSeparator = @"\x1e";
 
-// The first directory the process may really write to wins; the reader looks in all of them.
 static NSArray<NSString *> *TLTLogDirectories(void) {
 	return @[
 		jbroot(@"/var/mobile/Library/Caches/TwoLineTime"),
@@ -30,7 +29,7 @@ static NSString *TLTWritableDirectory(void) {
 	if (directory || failed) return directory;
 	for (NSString *candidate in TLTLogDirectories()) {
 		if (![[NSFileManager defaultManager] createDirectoryAtPath:candidate withIntermediateDirectories:YES attributes:nil error:NULL]) continue;
-		// access() can say yes where the sandbox still refuses open(): try a real file
+		// Probe with open() because access() can succeed inside the sandbox.
 		NSString *probe = [candidate stringByAppendingPathComponent:@".probe"];
 		int fd = open(probe.fileSystemRepresentation, O_WRONLY | O_CREAT, 0644);
 		if (fd < 0) continue;
@@ -62,7 +61,6 @@ static void TLTLogFileAppend(NSString *text) {
 		if (!directory) return;
 		NSString *path = [directory stringByAppendingPathComponent:[process stringByAppendingString:@".log"]];
 		NSData *data = [record dataUsingEncoding:NSUTF8StringEncoding];
-		// half for this file, half for the rotated one
 		struct stat st;
 		if (stat(path.fileSystemRepresentation, &st) == 0 && st.st_size + data.length > TLTLogFileMaxBytes / 2) {
 			rename(path.fileSystemRepresentation, [path stringByAppendingString:@".1"].fileSystemRepresentation);
@@ -119,7 +117,6 @@ NSString *TLTLogFileRead(NSUInteger maxBytes) {
 	formatter.dateFormat = @"MM-dd HH:mm:ss.SSS";
 	NSMutableArray<NSString *> *lines = [NSMutableArray array];
 	NSUInteger total = 0;
-	// newest first, so the cut at maxBytes drops the oldest records
 	for (NSArray *record in [records reverseObjectEnumerator]) {
 		NSString *time = [formatter stringFromDate:[NSDate dateWithTimeIntervalSince1970:[record[0] longLongValue] / 1000.0]];
 		NSString *line = [NSString stringWithFormat:@"%@ %@", time, record[1]];
@@ -137,10 +134,9 @@ void TLTLogFileClear(void) {
 }
 
 BOOL TLTDeviceHasFaceID(void) {
-	if (UIDevice.currentDevice.userInterfaceIdiom != UIUserInterfaceIdiomPhone) return NO; // iPad: its status bar is different
+	if (UIDevice.currentDevice.userInterfaceIdiom != UIUserInterfaceIdiomPhone) return NO;
 	if ([UIDevice respondsToSelector:@selector(_hasHomeButton)]) return ![UIDevice _hasHomeButton];
 
-	// No such method: go by the model identifier
 	struct utsname system;
 	uname(&system);
 	int major = 0, minor = 0;

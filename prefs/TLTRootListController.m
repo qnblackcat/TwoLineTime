@@ -8,19 +8,17 @@
 - (UITextField *)textField;
 @end
 
-// A plain cell: newer iOS drops the symbol from the stock button cell
+// The stock button cell drops its symbol on newer iOS versions.
 @interface TLTButtonCell : PSTableCell
 @end
 
 @implementation TLTButtonCell
 @end
 
-// A button with a red title, for what cannot be undone
 @interface TLTDestructiveCell : PSTableCell
 @end
 
 @implementation TLTDestructiveCell
-// Here, as the cell paints its title again after it is made
 - (void)layoutSubviews {
     [super layoutSubviews];
     self.textLabel.textColor = UIColor.systemRedColor;
@@ -28,7 +26,6 @@
 }
 @end
 
-// The stock text field, with its value coloured at the far end of the row
 @interface TLTFieldCell : PSEditableTableCell
 @end
 
@@ -38,16 +35,14 @@
     UITextField *field = [self textField];
     field.textAlignment = NSTextAlignmentRight;
     field.textColor = UIColor.systemBlueColor;
-    field.placeholder = [self.specifier propertyForKey:@"hint"]; // grey text while empty
+    field.placeholder = [self.specifier propertyForKey:@"hint"];
 }
 @end
 
-// The text for a key in the language of the device (en.lproj / vi.lproj); a text that is no key comes back unchanged
 static NSString *LOC(NSString *key) {
     return [[NSBundle bundleForClass:TLTButtonCell.class] localizedStringForKey:key value:nil table:nil];
 }
 
-// The plist holds keys: put the texts in their place
 static void TLTLocalize(NSArray<PSSpecifier *> *specifiers) {
     for (PSSpecifier *specifier in specifiers) {
         if (specifier.name.length) specifier.name = LOC(specifier.name);
@@ -64,13 +59,11 @@ static void TLTLocalize(NSArray<PSSpecifier *> *specifiers) {
     }
 }
 
-// The footer under the Debug switch: while it is on, it also says where the log file is
 static NSString *TLTTroubleshootingFooter(BOOL debug) {
     NSString *footer = LOC(@"TROUBLESHOOTING_FOOTER");
     return debug ? [footer stringByAppendingFormat:@"\n\n%@ %@", LOC(@"LOG_PATH"), TLTLogFilePath()] : footer;
 }
 
-// Every symbol is drawn on the same canvas so the labels line up
 static UIImage *TLTRowIcon(NSString *name, UIColor *color) {
     UIImage *symbol = [UIImage systemImageNamed:name withConfiguration:[UIImageSymbolConfiguration configurationWithPointSize:19]];
     symbol = [symbol imageWithTintColor:color renderingMode:UIImageRenderingModeAlwaysOriginal];
@@ -81,14 +74,13 @@ static UIImage *TLTRowIcon(NSString *name, UIColor *color) {
 }
 
 @interface PSSpecifier (TLTValues)
-- (NSArray *)values; // "validValues" of a list row
+- (NSArray *)values;
 @end
 
 @interface TLTRootListController : PSListController <UIGestureRecognizerDelegate>
-- (PSSpecifier *)customRowForKey:(NSString *)key; // the text field of "format1"/"format2", shown on the Format page
+- (PSSpecifier *)customRowForKey:(NSString *)key;
 @end
 
-// The page of a Format row: its choices in groups (general, lunar, custom), which iOS's own list page cannot do
 @interface TLTFormatListController : PSListController
 @end
 
@@ -99,7 +91,6 @@ static UIImage *TLTRowIcon(NSString *name, UIColor *color) {
     self.table.keyboardDismissMode = UIScrollViewKeyboardDismissModeOnDrag;
 }
 
-// A format still being typed is saved on the way out
 - (void)viewWillDisappear:(BOOL)animated {
     [self.view endEditing:YES];
     [super viewWillDisappear:animated];
@@ -126,12 +117,11 @@ static UIImage *TLTRowIcon(NSString *name, UIColor *color) {
         NSMutableArray *specifiers = [NSMutableArray array];
         NSArray *groups = @[@[LOC(@"GROUP_GENERAL"), general], @[LOC(@"GROUP_LUNAR"), lunar], @[LOC(@"GROUP_CUSTOM"), custom]];
         for (NSArray *group in groups) {
-            if (![group[1] count]) continue; // line 1 has no lunar formats
+            if (![group[1] count]) continue;
             PSSpecifier *header = [PSSpecifier preferenceSpecifierNamed:group[0] target:self set:NULL get:NULL detail:Nil cell:PSGroupCell edit:Nil];
             if (group[1] == custom) [header setProperty:[link propertyForKey:@"staticTextMessage"] forKey:@"footerText"];
             [specifiers addObject:header];
             [specifiers addObjectsFromArray:group[1]];
-            // the text field sits right under "Custom", while it is the choice in use
             if (group[1] == custom && [[self currentValue] isEqual:@"custom"]) {
                 PSSpecifier *field = [(TLTRootListController *)link.target customRowForKey:[link propertyForKey:@"key"]];
                 if (field) [specifiers addObject:field];
@@ -143,7 +133,6 @@ static UIImage *TLTRowIcon(NSString *name, UIColor *color) {
     return _specifiers;
 }
 
-// The checkmark on the choice in use
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     UITableViewCell *cell = [super tableView:tableView cellForRowAtIndexPath:indexPath];
     NSString *value = [[self specifierAtIndexPath:indexPath] propertyForKey:@"tltValue"];
@@ -161,19 +150,18 @@ static UIImage *TLTRowIcon(NSString *name, UIColor *color) {
     PSListController *target = link.target;
     [target setPreferenceValue:value specifier:link];
     [target reloadSpecifier:link];
-    [self reloadSpecifiers]; // the checkmark, and the text field with Custom
+    [self reloadSpecifiers];
 }
 
 @end
 
 @implementation TLTRootListController {
-    NSMutableDictionary<NSString *, PSSpecifier *> *_customRows; // "format1"/"format2" -> its Custom format field
-    NSArray<PSSpecifier *> *_logRows; // Share/Copy/Clear, only listed while Debug is on
+    NSMutableDictionary<NSString *, PSSpecifier *> *_customRows;
+    NSArray<PSSpecifier *> *_logRows;
 }
 
 static NSString *const kSuite = @"com.qn.twolinetime";
 
-// The number pad has no Return key: let a tap outside the field, or a scroll, dismiss the keyboard
 - (void)viewDidLoad {
     [super viewDidLoad];
     [self addBanner];
@@ -184,7 +172,6 @@ static NSString *const kSuite = @"com.qn.twolinetime";
     [self.table addGestureRecognizer:tap];
 }
 
-// The tweak's icon, name and description above the first group, in place of the navigation bar title
 - (void)addBanner {
     self.navigationItem.titleView = [UIView new];
 
@@ -223,7 +210,7 @@ static NSString *const kSuite = @"com.qn.twolinetime";
 }
 
 - (BOOL)gestureRecognizer:(UIGestureRecognizer *)recognizer shouldReceiveTouch:(UITouch *)touch {
-    return ![touch.view isKindOfClass:UITextField.class]; // tapping another field must still focus it
+    return ![touch.view isKindOfClass:UITextField.class];
 }
 
 - (NSArray *)specifiers {
@@ -232,15 +219,13 @@ static NSString *const kSuite = @"com.qn.twolinetime";
         TLTLocalize(_specifiers);
         _customRows = [NSMutableDictionary new];
 
-        // On: Face ID iPhones (notch / Dynamic Island). Touch ID iPhones: off by default, and say why.
         BOOL faceID = TLTDeviceHasFaceID();
         PSSpecifier *enabledRow = [self listSpecifierForKey:@"enabled"];
         [enabledRow setProperty:@(faceID) forKey:@"default"];
         if (!faceID && _specifiers.count) {
             [(PSSpecifier *)_specifiers[0] setProperty:LOC(@"NO_FACE_ID") forKey:@"footerText"];
         }
-        // The tweak writes "pillSupported" once its status bar has a visual provider: a Dynamic Island iPhone cannot get a taller
-        // pill, so grey the switch out (no value yet: leave it on). The footer stays the same as on notch iPhones.
+        // Keep the switch available until SpringBoard reports pill support.
         NSUserDefaults *prefs = [[NSUserDefaults alloc] initWithSuiteName:kSuite];
         if ([prefs objectForKey:@"pillSupported"] && ![prefs boolForKey:@"pillSupported"]) {
             [[self listSpecifierForKey:@"pillTwoLines"] setProperty:@NO forKey:@"enabled"];
@@ -254,16 +239,15 @@ static NSString *const kSuite = @"com.qn.twolinetime";
         for (PSSpecifier *specifier in _specifiers) {
             NSString *symbol = [specifier propertyForKey:@"symbol"];
             if (symbol) {
-                // cellClass may already be the class itself, its description is the name either way
+                // cellClass can be a Class or a class name.
                 BOOL destructive = [[[specifier propertyForKey:@"cellClass"] description] isEqualToString:@"TLTDestructiveCell"];
                 UIImage *icon = TLTRowIcon(symbol, destructive ? UIColor.systemRedColor : UIColor.systemBlueColor);
-                // a slider has no room for a row icon: the symbol goes at its left end
                 [specifier setProperty:icon forKey:[[specifier propertyForKey:@"key"] isEqual:@"offset"] ? @"leftImage" : @"iconImage"];
             }
             if ([@[@"shareLog", @"copyLog", @"clearLog"] containsObject:specifier.identifier ?: @""]) [logRows addObject:specifier];
         }
         _logRows = logRows;
-        [_specifiers removeObjectsInArray:_customRows.allValues]; // they are shown on the Format pages
+        [_specifiers removeObjectsInArray:_customRows.allValues];
         if (![prefs boolForKey:@"debug"]) [_specifiers removeObjectsInArray:logRows];
         else [[self specifierForID:@"troubleshootingGroup"] setProperty:TLTTroubleshootingFooter(YES) forKey:@"footerText"];
     }
@@ -290,7 +274,7 @@ static NSString *const kSuite = @"com.qn.twolinetime";
     }
     if ([key isEqualToString:@"debug"]) {
         [self setLogRowsShown:[value boolValue]];
-        if (![value boolValue]) TLTLogFileClear(); // turning Debug off deletes the log
+        if (![value boolValue]) TLTLogFileClear();
     }
 }
 
@@ -304,7 +288,7 @@ static NSString *const kSuite = @"com.qn.twolinetime";
     [self reloadSpecifier:group animated:YES];
 }
 
-// The pill size is only read when the status bar lays itself out: a respring applies a change to it at once
+// The status bar reads pill size during layout.
 - (void)askToRespring {
     UIAlertController *alert = [UIAlertController alertControllerWithTitle:LOC(@"RESPRING_TITLE") message:LOC(@"RESPRING_MESSAGE") preferredStyle:UIAlertControllerStyleAlert];
     [alert addAction:[UIAlertAction actionWithTitle:LOC(@"CANCEL") style:UIAlertActionStyleCancel handler:nil]];
@@ -314,8 +298,7 @@ static NSString *const kSuite = @"com.qn.twolinetime";
     [self presentViewController:alert animated:YES completion:nil];
 }
 
-// A group without footer text gets iOS's default empty-footer height on top of the next header's own space, which makes
-// the gap above that header larger than the others: take it away
+// An empty footer adds extra space above the next header.
 - (CGFloat)tableView:(UITableView *)tableView heightForFooterInSection:(NSInteger)section {
     CGFloat height = [super tableView:tableView heightForFooterInSection:section];
     NSInteger group = -1;
@@ -354,7 +337,6 @@ static NSString *const kSuite = @"com.qn.twolinetime";
     [self presentViewController:alert animated:YES completion:nil];
 }
 
-// The log behind a line naming the system and device, nil (with an alert) when there is no log
 - (NSString *)debugReport {
     NSString *log = TLTLogFileRead(TLTLogFileMaxBytes);
     if (!log.length) {
